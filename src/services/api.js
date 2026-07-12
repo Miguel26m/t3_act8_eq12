@@ -9,7 +9,7 @@ export const loginUser = async (username, password) => {
 
   if (!response.ok) {
     const errorData = await response.json();
-    throw new Error(errorData.message || 'Credenciales incorrectas');
+    throw new Error(errorData.message || 'Correo o contraseña incorrectos');
   }
 
   return response.json(); // Retorna los datos del usuario si todo sale bien

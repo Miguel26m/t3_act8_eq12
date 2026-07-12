@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useState } from 'react';
 import Login from './pages/Login';
-import Sistema from './pages/Sistema';
+import Inicio from './pages/Inicio';
 
 function App() {
   // Estado global simulado para verificar si el usuario inició sesión
@@ -16,13 +16,13 @@ function App() {
         {/* Ruta pública del Login */}
         <Route 
           path="/login" 
-          element={!user ? <Login onLoginSuccess={setUser} /> : <Navigate to="/sistema" />} 
+          element={!user ? <Login onLoginSuccess={setUser} /> : <Navigate to="/inicio" />} 
         />
 
         {/* Ruta del Sistema (Temporalmente condicional) */}
         <Route 
-          path="/sistema/*" 
-          element={user ? <Sistema user={user} onLogout={setUser} /> : <Navigate to="/login" />} 
+          path="/inicio/*" 
+          element={user ? <Inicio user={user} onLogout={setUser} /> : <Navigate to="/login" />} 
         />
 
         {/* Redirección por defecto */}
