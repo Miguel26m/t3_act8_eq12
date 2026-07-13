@@ -1,0 +1,278 @@
+.suscripciones-container {
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #12141c;
+  min-height: 100vh;
+}
+
+.table-controls-bar {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+  align-items: center;
+  width: 100%;
+}
+
+.filter-input {
+  padding: 10px 15px;
+  background-color: #1a1c24;
+  border: 1px solid #2e3440;
+  color: #ffffff;
+  border-radius: 4px;
+  flex: 1;
+  outline: none;
+}
+
+.filter-input:focus {
+  border-color: #00e6b8;
+}
+
+.filter-select {
+  padding: 10px;
+  background-color: #1a1c24;
+  border: 1px solid #2e3440;
+  color: #ffffff;
+  border-radius: 4px;
+  width: 220px;
+  cursor: pointer;
+  outline: none;
+}
+
+.filter-select:focus {
+  border-color: #00e6b8;
+}
+
+.add-record-btn {
+  background-color: #00e6b8;
+  color: #12141c;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.add-record-btn:hover {
+  opacity: 0.9;
+}
+
+/* Tabla Corregida y Alineada */
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #1a1c24;
+  border: 1px solid #2e3440;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.th-row {
+  background-color: #12141c;
+  border-bottom: 2px solid #2e3440;
+}
+
+.th-cell {
+  padding: 16px;
+  color: #00e6b8;
+  font-weight: bold;
+  text-align: left;
+}
+
+.tr-row {
+  border-bottom: 1px solid #2e3440;
+  transition: background-color 0.2s;
+}
+
+.tr-row:hover {
+  background-color: #1e2230;
+}
+
+.td-cell {
+  padding: 16px;
+  color: #e5e9f0;
+  vertical-align: middle;
+}
+
+.td-cell.font-bold {
+  font-weight: bold;
+}
+
+.td-cell.text-muted {
+  color: #b0b5c1;
+}
+
+.td-cell.price-accent {
+  color: #00e6b8;
+  font-weight: bold;
+}
+
+.td-cell.text-center {
+  text-align: center;
+}
+
+.table-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #2e3440;
+  background-color: #12141c;
+}
+
+.action-buttons-group {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.action-btn:hover {
+  opacity: 0.9;
+}
+
+.action-btn.edit {
+  background-color: transparent;
+  color: #00e6b8;
+  border: 1px solid #00e6b8;
+}
+
+.action-btn.delete {
+  background-color: transparent;
+  color: #ff5c5c;
+  border: 1px solid #ff5c5c;
+}
+
+/* Paginación Inferior */
+.table-pagination-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+  color: #b0b5c1;
+  font-size: 14px;
+  width: 100%;
+}
+
+.limit-selector-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.select-mini {
+  padding: 6px;
+  background-color: #1a1c24;
+  border: 1px solid #2e3440;
+  color: #ffffff;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+.page-navigation-group {
+  display: flex;
+  align-items: center;
+}
+
+.pagination-btn {
+  background-color: #00e6b8;
+  color: #12141c;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.pagination-btn.disabled {
+  background-color: #2e3440;
+  color: #b0b5c1;
+  cursor: not-allowed;
+}
+
+.page-indicator {
+  margin: 0 15px;
+}
+
+/* Ajustes de los formularios del CRUD */
+.crud-form .form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.crud-form label {
+  color: #b0b5c1;
+  font-size: 14px;
+}
+
+.crud-form input, .crud-form select {
+  padding: 10px;
+  background-color: #12141c;
+  border: 1px solid #2e3440;
+  color: white;
+  border-radius: 4px;
+  outline: none;
+}
+
+.crud-form input:focus, .crud-form select:focus {
+  border-color: #00e6b8;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn-cancelar {
+  background-color: transparent;
+  border: 1px solid #2e3440;
+  color: #b0b5c1;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-guardar {
+  background-color: #00e6b8;
+  color: #12141c;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-eliminar-confirm {
+  background-color: #ff5c5c;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.delete-confirm-box {
+  text-align: center;
+}
+
+.delete-target-name {
+  font-size: 18px;
+  color: #ff5c5c;
+  margin: 15px 0;
+}

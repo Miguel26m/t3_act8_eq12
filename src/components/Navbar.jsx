@@ -7,7 +7,6 @@ function Navbar({ user, title }) {
         {/* Cambia dinámicamente según la opción seleccionada */}
         <h2 className="navbar-page-title">{title}</h2>
         
-        {/* Buscador central */}
         <div className="navbar-search-container">
           <input 
             type="text" 
@@ -18,7 +17,6 @@ function Navbar({ user, title }) {
         </div>
       </div>
 
-      {/* Perfil del usuario a la derecha */}
       <div className="navbar-profile-section">
         {user?.image && (
           <img 
