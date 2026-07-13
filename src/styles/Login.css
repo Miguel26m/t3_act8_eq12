@@ -40,56 +40,30 @@ html, body {
   box-sizing: border-box;
 }
 
-.logo-container-wrapper {
+.register-wrapper-container {
   position: relative;
   display: flex;
+  align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
+  width: 100%;
+  max-width: 820px;
+}
+
+.side-character-container {
+  position: absolute;
+  left: -220px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 15;
+  animation: floatingAnimation 3s ease-in-out infinite;
 }
 
 .login-main-logo {
-  height: 220px;
+  height: 320px;
   width: auto;
-  border-radius: 8px;
-}
-
-.logo-balloon-tooltip {
-  position: absolute;
-  left: 72%;
-  top: 30px;
-  background-color: #ffffff;
-  color: #06070d;
-  padding: 12px 16px;
-  border-radius: 18px;
-  font-size: 13px;
-  font-weight: bold;
-  width: 150px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-  z-index: 20;
-  animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.logo-balloon-tooltip::after {
-  content: '';
-  position: absolute;
-  left: -12px;
-  top: 25px;
-  width: 0;
-  height: 0;
-  border-top: 10px solid transparent;
-  border-right: 14px solid #ffffff;
-  border-bottom: 10px solid transparent;
-}
-
-@keyframes popIn {
-  0% {
-    transform: scale(0) translate(-20px, 10px);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1) translate(0, 0);
-    opacity: 1;
-  }
 }
 
 .login-title {
@@ -136,4 +110,87 @@ html, body {
 
 .login-button:hover {
   background-color: #00b38f;
+}
+
+.logo-container-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.logo-balloon-tooltip {
+  position: absolute;
+  left: 72%;
+  top: 30px;
+  background-color: #ffffff;
+  color: #06070d;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: bold;
+  width: 150px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  z-index: 20;
+  animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.logo-balloon-tooltip::after {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 25px;
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-right: 14px solid #ffffff;
+  border-bottom: 10px solid transparent;
+}
+
+.register-balloon-tooltip {
+  position: absolute;
+  top: 65%;
+  left: 85%;
+  transform: translateY(-50%);
+  background-color: #ffffff;
+  color: #06070d;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  font-weight: bold;
+  width: 160px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  z-index: 25;
+  line-height: 1.4;
+  animation: popInText 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.register-balloon-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -10px;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-right: 10px solid #ffffff;
+  border-bottom: 10px solid transparent;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0) translate(-20px, 10px); opacity: 0; }
+  100% { transform: scale(1) translate(0, 0); opacity: 1; }
+}
+
+@keyframes popInText {
+  0% { transform: translateY(-50%) scale(0); opacity: 0; }
+  100% { transform: translateY(-50%) scale(1); opacity: 1; }
+}
+
+@keyframes floatingAnimation {
+  0% { transform: translateY(-50%); }
+  50% { transform: translateY(-56%); }
+  100% { transform: translateY(-50%); }
 }

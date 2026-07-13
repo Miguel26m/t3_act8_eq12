@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { loginUser } from '../services/api';
 import logoImg from '../assets/logo.png';
 import  "../styles/Login.css";
@@ -9,6 +10,7 @@ function Login({ onLoginSuccess }) {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -81,16 +83,12 @@ function Login({ onLoginSuccess }) {
 
         <div style={{ textAlign: 'center', marginTop: '25px' }}>
           <span style={{ color: '#b0b5c1', fontSize: '14px' }}>¿No tienes una cuenta? </span>
-          <a 
-            href="#crear-cuenta" 
-            style={{ color: '#00e6b8', fontSize: '14px', textDecoration: 'none', fontWeight: 'bold' }}
-            onClick={(e) => {
-              e.preventDefault();
-              alert("Función de registro simulada (esta opción no está disponible actualmente).");
-            }}
+          <span 
+            style={{ color: '#00e6b8', fontSize: '14px', cursor: 'pointer', fontWeight: 'bold' }}
+            onClick={() => navigate('/registro')}
           >
             Crear cuenta
-          </a>
+          </span>
         </div>
       </div>
     </div>
