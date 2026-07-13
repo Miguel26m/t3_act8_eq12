@@ -1,23 +1,25 @@
-import logoImg from '../assets/logo.png';
 import "../styles/Navbar.css";
 
-function Navbar({ user, onLogout }) {
-  const handleLogout = () => {
-    localStorage.removeItem('loggedUser');
-    onLogout(null);
-  };
-
+function Navbar({ user, title }) {
   return (
     <nav className="navbar">
-      <div className="navbar-brand-zone">
-        <h3 className="navbar-title">GASTOMETRO</h3>
-        <img src={logoImg} alt="Logo Gastometro" className="navbar-logo-img" />
+      <div className="navbar-left-section">
+        {/* Cambia dinámicamente según la opción seleccionada */}
+        <h2 className="navbar-page-title">{title}</h2>
+        
+        {/* Buscador central */}
+        <div className="navbar-search-container">
+          <input 
+            type="text" 
+            placeholder="BUSCAR REGISTROS" 
+            className="navbar-search-input" 
+          />
+          <button className="navbar-search-button">Buscar</button>
+        </div>
       </div>
-      
-      <div className="navbar-user-zone">
-        <span className="navbar-username">
-          {user ? `${user.firstName} ${user.lastName}` : 'Usuario'}
-        </span>
+
+      {/* Perfil del usuario a la derecha */}
+      <div className="navbar-profile-section">
         {user?.image && (
           <img 
             src={user.image} 
@@ -25,9 +27,9 @@ function Navbar({ user, onLogout }) {
             className="navbar-avatar" 
           />
         )}
-        <button onClick={handleLogout} className="navbar-logout-btn">
-          Cerrar sesión
-        </button>
+        <span className="navbar-profile-name">
+          {user ? `${user.firstName} ${user.lastName}` : 'Usuario'}
+        </span>
       </div>
     </nav>
   );

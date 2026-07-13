@@ -1,24 +1,73 @@
 .sidebar {
-  width: 240px;
-  background-color: #12141c; /* Lateral más oscuro que la navbar */
+  width: 260px;
+  background-color: #12141c;
   color: #b0b5c1;
-  min-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100vh;
   padding: 20px 0;
   box-sizing: border-box;
   border-right: 1px solid #2e3440;
+}
+
+.sidebar-brand-zone {
+  display: flex;
+  flex-direction: column;  /* Mantiene el texto debajo del logo */
+  align-items: center;     /* Centra horizontalmente ambos elementos */
+  justify-content: flex-start; /* Evita que se distribuyan con espacios gigantes */
+  gap: 8px;                /* Controla la distancia exacta entre el logo y el texto */
+  padding: 10px;           /* Reduce el colchón interno */
+  margin-bottom: 15px;     /* Reduce la separación con el menú de abajo */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sidebar-logo-img {
+  width: 240px;            /* Tu tamaño deseado */
+  height: auto;            /* TRUCO CLAVE: Deja que la altura se calcule sola en base al ancho real */
+  max-width: 90%;          /* Asegura que no rompa el ancho total del sidebar */
+  object-fit: contain;     /* Protege la proporción de la imagen */
+  flex-shrink: 0;          /* Evita que otros elementos lo aplasten */
+  margin: 0 auto;          /* Centrado absoluto */
+}
+
+.sidebar-title {
+  margin: 0;               /* Resetea márgenes por defecto del h3 que causan espacios raros */
+  color: #00e6b8;
+  font-size: 19px;
+  letter-spacing: 1px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.sidebar-title {
+  margin: 0;
+  color: #00e6b8;
+  font-size: 19px;         /* Un tamaño ideal para que luzca centrado */
+  letter-spacing: 1px;
+  font-weight: bold;
+  white-space: nowrap;     /* Evita que el texto se rompa */
+  text-align: center;
 }
 
 .sidebar-menu {
   list-style: none;
   padding: 0;
   margin: 0;
+  flex-grow: 1;
 }
 
 .sidebar-item {
-  padding: 12px 20px;
+  padding: 15px 20px;
   cursor: pointer;
   color: #b0b5c1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   transition: all 0.2s;
+  font-size: 16px;
 }
 
 .sidebar-item:hover {
@@ -28,7 +77,61 @@
 
 .sidebar-item.active {
   background-color: #1a1c24;
-  color: #00e6b8; 
-  border-left: 4px solid #00e6b8; 
+  color: #00e6b8;
+  border-left: 4px solid #00e6b8;
   font-weight: bold;
+}
+
+.square-icon {
+  width: 10px;
+  height: 10px;
+  background-color: #b0b5c1;
+  display: inline-block;
+}
+
+.sidebar-item.active .square-icon {
+  background-color: #00e6b8;
+}
+
+/* Sección de Usuario Inferior */
+.sidebar-user-section {
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #2e3440;
+  padding-top: 20px;
+}
+
+.sidebar-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-username {
+  font-size: 14px;
+  font-weight: bold;
+  color: #e5e9f0;
+}
+
+.sidebar-logout-text {
+  font-size: 12px;
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+.sidebar-logout-btn {
+  background-color: #00e6b8;
+  color: #12141c;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.sidebar-logout-btn:hover {
+  background-color: #039d7e;
 }

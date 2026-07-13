@@ -58,10 +58,10 @@ function Login({ onLoginSuccess }) {
         <h2 className='login-title'>Iniciar sesión</h2>
         
         <form onSubmit={handleSubmit} className='login-form'>
-          <label className='login-label'>Correo electronico</label>
+          <label className='login-label'>Usuario</label>
           <input 
             type="text" 
-            placeholder="correo@ejemplo.com" 
+            placeholder="miguel26" 
             value={username} 
             onChange={(e) => setUsername(e.target.value)}
             className='login-input'

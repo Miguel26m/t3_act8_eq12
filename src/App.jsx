@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Login from './pages/Login';
 import Inicio from './pages/Inicio';
 import Registro from './pages/Registro';
+import Layout from './pages/Layout'; // 1. CAMBIADO: Importamos Layout en lugar de Inicio
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -21,9 +22,12 @@ function App() {
           path="/registro" 
           element={!user ? <Registro /> : <Navigate to="/inicio" />} 
         />
+
+        {/* Ruta del Sistema */}
         <Route 
           path="/inicio/*" 
-          element={user ? <Inicio user={user} onLogout={setUser} /> : <Navigate to="/login" />} 
+          /* 2. CAMBIADO: Aquí renderizamos <Layout /> pasándole el usuario y la función de salida */
+          element={user ? <Layout user={user} onLogout={setUser} /> : <Navigate to="/login" />} 
         />
         <Route path="*" element={<Navigate to="/login" />} />
       </Routes>
