@@ -1,0 +1,34 @@
+.sidebar {
+  width: 240px;
+  background-color: #12141c; /* Lateral más oscuro que la navbar */
+  color: #b0b5c1;
+  min-height: calc(100vh - 60px);
+  padding: 20px 0;
+  box-sizing: border-box;
+  border-right: 1px solid #2e3440;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-item {
+  padding: 12px 20px;
+  cursor: pointer;
+  color: #b0b5c1;
+  transition: all 0.2s;
+}
+
+.sidebar-item:hover {
+  background-color: #1a1c24;
+  color: #ffffff;
+}
+
+.sidebar-item.active {
+  background-color: #1a1c24;
+  color: #00e6b8; 
+  border-left: 4px solid #00e6b8; 
+  font-weight: bold;
+}
