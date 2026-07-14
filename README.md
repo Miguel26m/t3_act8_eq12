@@ -64,7 +64,11 @@
 Para popular nuestra tabla con información de prueba y demostrar el consumo asíncrono de datos, utilizamos la siguiente API pública:
 
 * **Nombre de la API:** DummyJSON
-* **Endpoint Principal:** `https://dummyjson.com/products/category-list`
+* **Endpoints:** `https://dummyjson.com/auth/login`
+* **Implementación:** Usando un `fetch` lo implementamos en el inicio de sesión, realizando una petición POST enviando las credenciales en formato JSON. Si los datos son correctos te permitira entrar a la aplicación.
+
+`https://dummyjson.com/products/category-list`
 * **Implementación:** A través del método `fetch`, nuestra aplicación se conecta a este endpoint, recibe una lista de categorías en formato JSON y renderiza estos datos dinámicamente dentro de los componentes de React que conforman nuestra tabla.
+
 
 ---
