@@ -63,10 +63,9 @@ function Suscripciones() {
         thumbnail: 'https://via.placeholder.com/150/00e6b8/12141c?text=Nuevo'
       });
       if (exito) setModalAbierto(false);
-    }
-
+    } 
+    
     else if (tipoAccion === 'editar') {
-      // ⬇️ ELIMINAMOS EL window.confirm DE AQUÍ ⬇️
       const exito = await editarProducto(productoSeleccionado.id, {
         title: formTitulo,
         price: parseFloat(formPrecio),
@@ -77,13 +76,12 @@ function Suscripciones() {
   };
 
   const procesarEliminar = async () => {
-    // ⬇️ ELIMINAMOS EL window.confirm DE AQUÍ ⬇️
     const exito = await eliminarProducto(productoSeleccionado.id);
     if (exito) setModalAbierto(false);
   };
+
   return (
     <div className="suscripciones-container">
-
       <div className="table-controls-bar">
         <input
           type="text"
@@ -116,45 +114,46 @@ function Suscripciones() {
 
       {!cargando && !error && (
         <>
-          <table className="custom-table">
-            <thead>
-              <tr className="th-row">
-                <th className="th-cell">Miniatura</th>
-                <th className="th-cell">Nombre del Producto</th>
-                <th className="th-cell">Categoría</th>
-                <th className="th-cell">Costo / Precio</th>
-                <th className="th-cell acciones-header">Acciones</th>
-              </tr>
-            </thead>
-            <tbody>
-              {productos.length > 0 ? (
-                productos.map((item) => (
-                  <tr key={item.id} className="tr-row">
-                    <td className="td-cell">
-                      <img src={item.thumbnail} alt={item.title} className="table-thumb" />
-                    </td>
-                    <td className="td-cell font-bold">{item.title}</td>
-                    <td className="td-cell text-muted">{item.category}</td>
-                    <td className="td-cell price-accent">${item.price} USD</td>
-                    <td className="td-cell">
-                      <div className="action-buttons-group">
-                        <button className="action-btn edit" onClick={() => iniciarEditar(item)}>Editar</button>
-                        <button className="action-btn delete" onClick={() => iniciarEliminar(item)}>Eliminar</button>
-                      </div>
+          <div className="table-container-responsive">
+            <table className="custom-table">
+              <thead>
+                <tr className="th-row">
+                  <th className="th-cell">Miniatura</th>
+                  <th className="th-cell">Nombre del Producto</th>
+                  <th className="th-cell">Categoría</th>
+                  <th className="th-cell">Costo / Precio</th>
+                  <th className="th-cell acciones-header">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {productos.length > 0 ? (
+                  productos.map((item) => (
+                    <tr key={item.id} className="tr-row">
+                      <td className="td-cell">
+                        <img src={item.thumbnail} alt={item.title} className="table-thumb" />
+                      </td>
+                      <td className="td-cell font-bold">{item.title}</td>
+                      <td className="td-cell text-muted">{item.category}</td>
+                      <td className="td-cell price-accent">${item.price} USD</td>
+                      <td className="td-cell">
+                        <div className="action-buttons-group">
+                          <button className="action-btn edit" onClick={() => iniciarEditar(item)}>Editar</button>
+                          <button className="action-btn delete" onClick={() => iniciarEliminar(item)}>Eliminar</button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="5" className="td-cell text-center">
+                      No se encontraron registros que coincidan con la consulta.
                     </td>
                   </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan="5" className="td-cell text-center">
-                    No se encontraron registros que coincidan con la consulta.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+                )}
+              </tbody>
+            </table>
+          </div>
 
-          {/* Barra de Paginación */}
           <div className="table-pagination-bar">
             <div className="limit-selector-group">
               <span>Mostrar:</span>
@@ -248,7 +247,6 @@ function Suscripciones() {
           </div>
         </div>
       </Modal>
-
     </div>
   );
 }

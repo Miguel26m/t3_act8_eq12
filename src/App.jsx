@@ -26,7 +26,6 @@ function App() {
         {/* Ruta del Sistema */}
         <Route 
           path="/inicio/*" 
-          /* 2. CAMBIADO: Aquí renderizamos <Layout /> pasándole el usuario y la función de salida */
           element={user ? <Layout user={user} onLogout={setUser} /> : <Navigate to="/login" />} 
         />
         <Route path="*" element={<Navigate to="/login" />} />

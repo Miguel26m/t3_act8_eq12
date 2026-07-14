@@ -51,3 +51,25 @@
   padding: 20px;
   color: #e5e9f0;
 }
+
+@media (max-width: 520px) {
+  .modal-content {
+    width: 94%; 
+    margin: 10px;
+  }
+
+  .modal-body {
+    padding: 15px;
+  }
+
+  .crud-form .form-actions {
+    flex-direction: column-reverse; 
+    gap: 10px;
+  }
+
+  .crud-form .form-actions button {
+    width: 100%; 
+    padding: 12px;
+    text-align: center;
+  }
+}

@@ -7,18 +7,32 @@ import "../styles/Inicio.css";
 
 function Layout({ user, onLogout }) {
   const [pantallaActual, setPantallaActual] = useState('INICIO');
+  const [menuAbierto, setMenuAbierto] = useState(false);
+
+  const cambiarPantallaMovil = (pantalla) => {
+    setPantallaActual(pantalla);
+    setMenuAbierto(false); 
+  };
 
   return (
     <div className="layout-container">
-      <Sidebar 
-        user={user} 
-        onLogout={onLogout} 
-        setPantalla={setPantallaActual} 
-        pantallaActual={pantallaActual} 
-      />
+      
+      <div className={`mobile-sidebar-drawer ${menuAbierto ? 'open' : ''}`}>
+        <Sidebar 
+          user={user} 
+          setPantalla={cambiarPantallaMovil} 
+          pantallaActual={pantallaActual} 
+        />
+      </div>
       
       <div className="main-content-wrapper">
-        <Navbar user={user} title={pantallaActual} />
+        <Navbar 
+          user={user} 
+          title={pantallaActual} 
+          menuAbierto={menuAbierto}
+          setMenuAbierto={setMenuAbierto}
+          onLogout={onLogout} /* 🚨 PASAMOS LA FUNCIÓN DE LOGOUT AL NAVBAR */
+        />
         
         <main className="dashboard-content">
           {pantallaActual === 'INICIO' && <Inicio user={user} />}

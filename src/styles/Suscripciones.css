@@ -276,3 +276,82 @@
   color: #ff5c5c;
   margin: 15px 0;
 }
+
+
+
+.table-container-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch; 
+  border-radius: 6px;
+  border: 1px solid #2e3440;
+  background-color: #1a1c24;
+  margin-top: 10px;
+}
+
+.custom-table {
+  min-width: 750px;
+  margin-top: 0;    
+  border: none;     
+}
+
+@media (max-width: 768px) {
+  .suscripciones-container {
+    padding: 12px; 
+  }
+
+  .table-controls-bar {
+    flex-direction: column;
+    align-items: stretch; 
+    gap: 12px;
+  }
+
+  .filter-input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .filter-select {
+    width: 100%; 
+    box-sizing: border-box;
+  }
+
+  .add-record-btn {
+    width: 100%;
+    text-align: center;
+    padding: 12px; 
+  }
+
+  .table-pagination-bar {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .limit-selector-group {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .page-navigation-group {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-navigation-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .pagination-btn {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .page-indicator {
+    margin: 4px 0;
+  }
+}

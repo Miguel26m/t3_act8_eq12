@@ -1,12 +1,7 @@
 import logoImg from '../assets/logo.png';
 import "../styles/Sidebar.css";
 
-function Sidebar({ user, onLogout, setPantalla, pantallaActual }) {
-  const handleLogout = () => {
-    localStorage.removeItem('loggedUser');
-    onLogout(null);
-  };
-
+function Sidebar({ pantallaActual, setPantalla }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-brand-zone">
@@ -35,18 +30,7 @@ function Sidebar({ user, onLogout, setPantalla, pantallaActual }) {
           <span className="square-icon"></span> Configuración
         </li>
       </ul>
-
-      <div className="sidebar-user-section">
-        <div className="sidebar-user-info">
-          <span className="sidebar-username">
-            {user ? `${user.firstName} ${user.lastName}` : 'Usuario'}
-          </span>
-          <span className="sidebar-logout-text">Cerrar sesión</span>
-        </div>
-        <button onClick={handleLogout} className="sidebar-logout-btn">
-          ←
-        </button>
-      </div>
+      
     </aside>
   );
 }

@@ -61,7 +61,7 @@ function Login({ onLoginSuccess }) {
           <label className='login-label'>Usuario</label>
           <input 
             type="text" 
-            placeholder="miguel26" 
+            placeholder="emilys" 
             value={username} 
             onChange={(e) => setUsername(e.target.value)}
             className='login-input'

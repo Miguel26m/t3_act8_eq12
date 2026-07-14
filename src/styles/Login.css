@@ -194,3 +194,19 @@ html, body {
   50% { transform: translateY(-56%); }
   100% { transform: translateY(-50%); }
 }
+
+.login-card {
+  width: 400px;
+  padding: 30px;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    width: 90%; 
+    padding: 20px;
+  }
+  
+  .login-image-section {
+    display: none; 
+  }
+}

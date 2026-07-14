@@ -78,7 +78,6 @@ export function useProducts() {
 
   const editarProducto = async (id, itemActualizado) => {
     try {
-      // Si el ID empieza con "local-", no existe en el servidor, actualizamos solo localmente
       if (typeof id === 'string' && id.startsWith('local-')) {
         setProductos((prev) =>
           prev.map((prod) => (prod.id === id ? { ...prod, ...itemActualizado } : prod))

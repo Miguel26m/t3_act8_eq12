@@ -51,7 +51,7 @@
 .navbar-profile-section {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 15px; 
 }
 
 .navbar-avatar {
@@ -66,4 +66,43 @@
   font-weight: bold;
   color: #e5e9f0;
   font-size: 15px;
+}
+
+
+.navbar-logout-btn {
+  background-color: transparent;
+  color: #00e6b8;
+  border: 1px solid #00e6b8;
+  padding: 6px 14px;
+  border-radius: 4px; 
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.navbar-logout-btn:hover {
+  background-color: #00e6b8;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 85, 85, 0.3);
+}
+
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 15px; 
+  }
+
+  .navbar-left-section {
+    gap: 12px; 
+  }
+
+  .navbar-profile-name {
+    display: none !important;
+  }
+
+  .navbar-logout-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
 }

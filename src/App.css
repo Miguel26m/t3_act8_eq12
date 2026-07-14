@@ -182,3 +182,22 @@
     border-right-color: var(--border);
   }
 }
+.app-container {
+  display: flex;
+  flex-direction: row; /* Uno al lado del otro en escritorio */
+  width: 100%;
+}
+
+/* Cuando la pantalla es pequeña (Celular) */
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column; /* El menú se pone ARRIBA y el contenido ABAJO */
+  }
+  
+  .sidebar {
+    width: 100%; /* El menú ocupa todo el ancho */
+    height: auto;
+    padding: 10px;
+  }
+}
+

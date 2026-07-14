@@ -1,20 +1,25 @@
 import "../styles/Navbar.css";
 
-function Navbar({ user, title }) {
+function Navbar({ user, title, menuAbierto, setMenuAbierto, onLogout }) {
+  
+  const handleLogout = () => {
+    localStorage.removeItem('loggedUser');
+    if (onLogout) {
+      onLogout(); // Llama a la función principal para regresar al Login
+    }
+  };
+
   return (
     <nav className="navbar">
       <div className="navbar-left-section">
-        {/* Cambia dinámicamente según la opción seleccionada */}
+        <button 
+          className="mobile-hamburger-btn"
+          onClick={() => setMenuAbierto(!menuAbierto)}
+          aria-label="Menú"
+        >
+          {menuAbierto ? '✕' : '☰'}
+        </button>
         <h2 className="navbar-page-title">{title}</h2>
-        
-        <div className="navbar-search-container">
-          <input 
-            type="text" 
-            placeholder="BUSCAR REGISTROS" 
-            className="navbar-search-input" 
-          />
-          <button className="navbar-search-button">Buscar</button>
-        </div>
       </div>
 
       <div className="navbar-profile-section">
@@ -28,6 +33,10 @@ function Navbar({ user, title }) {
         <span className="navbar-profile-name">
           {user ? `${user.firstName} ${user.lastName}` : 'Usuario'}
         </span>
+
+        <button className="navbar-logout-btn" onClick={handleLogout}>
+          Cerrar sesión
+        </button>
       </div>
     </nav>
   );
